@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_flyaibox-weather"
+version = "0.1.0"
+description = "MCP天气服务器 - 基于Model Context Protocol的天气信息查询服务"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "FlyAIBox" }
+]
+keywords = ["mcp", "weather", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.17.0",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.1.1",
+]
+
+[project.scripts]
+iflow-mcp-flyaibox-weather = "iflow_mcp_weather_server.weather_server:main"
+
+[project.urls]
+Homepage = "https://github.com/FlyAIBox/Agent_In_Action"
+Repository = "https://github.com/iflow-mcp/flyaibox-agent_in_action"
+
+[tool.hatch.build.targets.wheel]
+packages = ["iflow_mcp_weather_server"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/iflow_mcp_weather_server",
+    "/README.md",
+    "/LICENSE",
+]
